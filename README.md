@@ -1,4 +1,4 @@
-![Compass for Claude — a compass needle routes requests to web data, sandboxes and agent harnesses](assets/compass-banner.gif)
+![Compass for Claude: a request leaves your app, crosses a contour map and reaches one developer tool, then the next takes another way](assets/compass-banner.gif)
 
 [**Open Plugins in Claude ↗**](https://claude.ai/customize/plugins) · [Claude Code](#claude-code) · [Try a preview](#try-a-preview) · [Skills and data use](plugins/compass/README.md)
 
