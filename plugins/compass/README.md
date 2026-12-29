@@ -1,17 +1,20 @@
-![Compass](assets/compass.svg)
-
 # Compass for Claude
 
-Find sources, read a page or run code in a temporary sandbox. Enabled workspaces can also delegate coding tasks. Tell Claude what you need, such as a list of links or a specific Node version. Compass checks every requirement together so you can switch providers for one workflow without changing the others.
+Find sources, extract links from a page or run code in a sandbox. Compass checks which tools can deliver the result you need. You can switch providers for one workflow without rewriting your app or changing other workflows.
 
 ## Connect your account
 
-1. Open [Plugins in Claude](https://claude.ai/customize/plugins). Choose **Add → Add marketplace → Add from a repository** and enter `compassrouting/claude-plugins`.
-2. In **Discover**, select **Compass** and click **Add**. If you prefer a ZIP, skip the marketplace and choose **Add → Upload plugin** with [claude-plugin.zip](https://api.compassrouting.com/compass/claude-plugin.zip) still zipped.
-3. Open **Compass → Connectors**. Reuse an existing connection to the right workspace or choose **Connect** and approve access to one workspace. If browser sign-in is unavailable, see [connection options](https://api.compassrouting.com/compass).
-4. In a new chat, enable just that Compass connection and ask **Which Compass workspace am I connected to?** Check the answer before sharing any project data.
+1. Add **Compass** in Claude. Open **Compass → Connectors**.
+2. Reuse the connection to your workspace or select **Connect** and sign in to Compass. Review the workspace and permissions before approving.
+3. In a new chat, ask **Which Compass workspace am I connected to?**
 
-You need [Compass workspace access](https://www.compassrouting.com/#join). Managed Claude accounts may restrict [plugin sources](https://support.claude.com/en/articles/13837440-use-plugins-in-claude). Only approve the Compass server at `https://api.compassrouting.com/mcp`. Keep credentials out of chat.
+You need [workspace access](https://www.compassrouting.com/#join). Only approve the Compass server at `https://api.compassrouting.com/mcp`. Keep credentials out of chat.
+
+### Can’t find Compass?
+
+In [Claude Plugins](https://claude.ai/customize/plugins), choose **Add → Add marketplace → Add from a repository** and enter `compassrouting/claude-plugins`. In **Discover**, select **Compass** and click **Add**.
+
+For a manual installation, choose **Add → Upload plugin** and select [claude-plugin.zip](https://api.compassrouting.com/compass/claude-plugin.zip) without unzipping it. Install only one copy. If your organization limits [plugin sources](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) or sign-in is unavailable, see [connection help](https://api.compassrouting.com/compass#help).
 
 ### Using Claude Code?
 

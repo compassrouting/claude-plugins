@@ -1,6 +1,6 @@
 {
   "name": "compass",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Search the web, scrape pages, run code in sandboxes and delegate coding tasks where enabled. Switch compatible tools per workflow.",
   "author": {
     "name": "Compass",
