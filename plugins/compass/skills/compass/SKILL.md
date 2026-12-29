@@ -47,7 +47,9 @@ Read only the relevant guide. If files are unavailable and the server offers gui
 - [Workflows](references/workflows.md) — Preview local `setup` or hosted `describe` for migrations. To switch one part, preview `change` with `dry_run` where authorized. Test the same fixtures, verify unrelated routes and record rollback steps.
 - [Sandbox tasks](references/tasks.md) — The separate `task_*` tools require their own access and credentials. Browser sign-in excludes these tools. Never switch between them and agent harnesses to bypass restrictions.
 
-For a comparison, check the required capabilities together and choose two connected, eligible providers. Honor any names the user gave. If a requested provider is unavailable or fewer than two qualify, explain the gap and stop. Never silently substitute a provider. Preview `compare` for the requested job, including `sandbox` where supported. For a requested live comparison, show the preview and use its single-use `confirm` for one sample per provider. Leave saved routing unchanged.
+Check all required capabilities together before a trial. For one named provider, pass only its ID in `providers`. For a head-to-head comparison, use two distinct, connected providers that meet every requirement. Honor the user’s choices. If a named provider is unavailable or a requested pair cannot be formed, explain the gap and stop. Never silently add or substitute a provider.
+
+Preview `compare` for the requested job, including `sandbox` where supported. For a requested live trial, show the preview and repeat the exact arguments with its single-use `confirm` for one sample per provider. Leave saved routing unchanged.
 
 ## Delegate a coding task
 
