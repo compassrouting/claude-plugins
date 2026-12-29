@@ -1,8 +1,8 @@
-# Compass for Claude
+![Compass for Claude — a compass needle routes requests to web data, sandboxes and agent harnesses](assets/compass-banner.gif)
 
-**Search the web, extract page data and run code in a sandbox from one Claude chat.** Compass checks which tools can do the job. You can switch providers for one workflow and leave the others alone.
+[**Open Plugins in Claude ↗**](https://claude.ai/customize/plugins) · [Claude Code](#claude-code) · [Try a preview](#try-a-preview) · [Skills and data use](plugins/compass/README.md)
 
-[Open Plugins in Claude](https://claude.ai/customize/plugins) · [Claude Code](#claude-code) · [Try a preview](#try-a-preview) · [Skills and data use](plugins/compass/README.md)
+Search the web, extract links and test code in one Claude chat. Compass finds tools that meet each workflow’s requirements, so you can switch providers for one step without changing the rest.
 
 ## Add Compass in Claude
 
@@ -18,13 +18,7 @@ Paste this into a new chat to check your workspace and see a route without start
 
 > Which Compass workspace am I using? For my price tracker, preview which tools can return every link on https://example.com/. Don’t fetch the page or change any settings.
 
-| Next, ask Claude to… | Example |
-| --- | --- |
-| Find sources | Find the latest release notes for Node.js 22. |
-| Extract links | Read the release page and list its security fixes with source links. |
-| Run code | Test my parser in a temporary Node.js 22 sandbox. |
-
-Enabled workspaces can also delegate a coding task, such as writing regression tests for the parser. Live runs may incur charges and send approved inputs to providers.
+Enabled workspaces can also delegate a coding task, such as writing regression tests for a price parser. Live runs may incur charges and send approved inputs to providers.
 
 ## Claude Code
 
