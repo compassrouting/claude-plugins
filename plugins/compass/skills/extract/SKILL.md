@@ -9,7 +9,7 @@ Choose one trusted Compass connection. If several could apply, ask which to use 
 
 ## Choose the output
 
-Use `capabilities({"job":"scrape"})` to find current IDs. Choose `scrape.page` for text. For links use `scrape.include_links`. For named fields use `scrape.css_selectors` and supply a selector map such as `{"title":"h1"}` in `css_selectors`. For a historical page use `scrape.snapshot_as_of` with the requested past date in `snapshot_as_of`. Never substitute a live page.
+Use `capabilities({"job":"scrape","query":"scrape"})` to find current IDs. Choose `scrape.page` for text. For links use `scrape.include_links`. For named fields use `scrape.css_selectors` and supply a selector map such as `{"title":"h1"}` in `css_selectors`. For a historical page use `scrape.snapshot_as_of` with the requested past date in `snapshot_as_of`. Never substitute a live page.
 
 ## Preview, then read
 
