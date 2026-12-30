@@ -1,0 +1,24 @@
+{
+  "name": "compass-routing",
+  "version": "0.1.7",
+  "description": "Search the web, scrape pages, run code in sandboxes and delegate coding tasks where enabled. Switch compatible tools per workflow.",
+  "author": {
+    "name": "Compass Routing",
+    "url": "https://www.compassrouting.com"
+  },
+  "homepage": "https://www.compassrouting.com",
+  "keywords": [
+    "web-search",
+    "web-scraping",
+    "sandboxes",
+    "agent-harnesses",
+    "routing",
+    "mcp"
+  ],
+  "displayName": "Compass Routing",
+  "icon": "./assets/compass.svg",
+  "documentationUrl": "https://api.compassrouting.com/compass",
+  "supportUrl": "https://api.compassrouting.com/compass#help",
+  "privacyPolicyUrl": "https://www.compassrouting.com/privacy",
+  "repository": "https://github.com/compassrouting/claude-plugins"
+}
