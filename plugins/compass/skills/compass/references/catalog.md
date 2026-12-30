@@ -63,6 +63,25 @@ For app code, `GET /v1/capabilities` provides the current HTTP request examples.
 | Run code | `sandbox.run` | `sandbox` | `/v1/sandbox` |
 | Sandbox snapshots | `sandbox.snapshots` | Documentation only | — |
 
+## browser
+
+| Result or setting | Capability ID | MCP / CLI tool | HTTP path |
+| --- | --- | --- | --- |
+| Browser session | `browser.session` | Coming | — |
+| Captcha solving | `browser.captchas` | Coming | — |
+| Country | `browser.proxy_country` | Coming | — |
+| Live view | `browser.live_view` | Coming | — |
+| Page size | `browser.viewport` | Coming | — |
+| Stays open | `browser.keep_alive` | Coming | — |
+
+## documents
+
+| Result or setting | Capability ID | MCP / CLI tool | HTTP path |
+| --- | --- | --- | --- |
+| Chosen pages | `documents.pages` | Coming | — |
+| Tables as HTML | `documents.tables` | Coming | — |
+| Text by page | `documents.text` | Coming | — |
+
 ## Agent harnesses
 
 When `harness_capabilities` appears in the live tool list, use it to discover the project’s allowed workflows and labels. Check all required labels together. Preview one matching workflow with `harness_plan`. Stop at the preview when `execution` is false. The HTTP equivalents are `POST /v1/harnesses/capabilities` and `POST /v1/harnesses/plan`.

@@ -1,6 +1,6 @@
 {
   "name": "compass",
-  "version": "0.1.8",
+  "version": "1.0.0",
   "description": "Search the web, extract page data and run code in sandboxes. Compare providers and switch one workflow at a time.",
   "author": {
     "name": "Compass",
