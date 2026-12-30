@@ -10,7 +10,7 @@
     {
       "name": "compass",
       "source": "./plugins/compass",
-      "description": "Search the web, scrape pages, run code in sandboxes and delegate coding tasks where enabled. Switch compatible tools per workflow.",
+      "description": "Search the web, extract page data and run code in sandboxes. Compare providers and switch one workflow at a time.",
       "keywords": [
         "web-search",
         "web-scraping",

@@ -8,12 +8,14 @@ Choose one trusted connection before reading workspace data. Check its MCP schem
 
 Give each workflow a stable `function`. Use `capabilities` with `{"job":"all"}` to find current IDs. Check all required IDs together for one operation. Carry the same `require` list into `route` and execution. Supply values for required filters, dates and selectors. Compass enables boolean features such as `include_links` from their IDs.
 
+Use the values the caller supplied and authorized. Replace `USER_DOMAIN` with the search domain and `USER_PAGE` with the public page URL in both preview and execution. Never send the placeholders. Ask for any missing required value. For a page preview only, omit `target` if the schema permits it.
+
 ```text
 capabilities({"require":["search.include_domains","search.recency"]})
-route({"job":"search","target":"web standards","function":"standards-news","require":["search.include_domains","search.recency"],"include_domains":["w3.org"],"recency":"week","strict_params":true,"max_results":3})
+route({"job":"search","target":"web standards","function":"standards-news","require":["search.include_domains","search.recency"],"include_domains":["USER_DOMAIN"],"recency":"week","strict_params":true,"max_results":3})
 
 capabilities({"require":["scrape.include_links"]})
-route({"job":"scrape","target":"https://example.com/","function":"docs-index","require":["scrape.include_links"]})
+route({"job":"scrape","target":"USER_PAGE","function":"docs-index","require":["scrape.include_links"]})
 ```
 
 Check connection, access and eligible order. A configured key alone cannot prove access. Let Compass route by capability unless the user names a provider. Filtering `capabilities` by `provider` only narrows the list. For a one-off pin, pass the requested `provider` ID on both `route` and `search` or `scrape` where supported. This disables fallback for that request and leaves saved routes intact. If no provider qualifies, explain the conflict and stop.
@@ -23,8 +25,8 @@ Check connection, access and eligible order. A configured key alone cannot prove
 Each example is a separate, potentially billable request. Replace `target` with `query` or `url`, omit `job` and retain the previewed options.
 
 ```text
-search({"query":"web standards","function":"standards-news","require":["search.include_domains","search.recency"],"include_domains":["w3.org"],"recency":"week","strict_params":true,"max_results":3})
-scrape({"url":"https://example.com/","function":"docs-index","require":["scrape.include_links"]})
+search({"query":"web standards","function":"standards-news","require":["search.include_domains","search.recency"],"include_domains":["USER_DOMAIN"],"recency":"week","strict_params":true,"max_results":3})
+scrape({"url":"USER_PAGE","function":"docs-index","require":["scrape.include_links"]})
 ```
 
 - Search takes 1–500 trimmed characters, 1–20 results (default 5) and up to 20 domains per list. Requiring a filter enables `strict_params` for every selected filter. This excludes providers that drop filters. Approximations remain possible. Check warnings, actual domains and dates. A success can have zero hits or missing snippets and dates.

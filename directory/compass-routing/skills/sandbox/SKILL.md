@@ -5,7 +5,7 @@ description: Preview or run code in a Compass sandbox. Use to compare providers 
 
 # Run in a Compass sandbox
 
-Choose one trusted Compass connection. If several could apply, ask which to use before reading workspace data. Check its live MCP tool schemas. Use the client’s Compass sign-in flow if needed. Call `status` first, using `summary:true` where supported. Stop if the workspace is unclear or unexpected. Keep secrets out of commands, files, environment variables and tool inputs.
+Choose one trusted Compass connection. If several could apply, ask which to use before reading workspace data. Check its live MCP tool schemas. Use the client’s Compass sign-in flow if needed. Call `status` first, using `status({"summary":true})` where supported. Stop if the workspace is unclear or unexpected. Keep secrets out of commands, files, environment variables and tool inputs.
 
 ## Preview the machine
 
@@ -32,13 +32,13 @@ capabilities({"require":["sandbox.run","sandbox.python"]})
 
 Use the providers the user named. If one is unavailable, explain why and stop without substituting another. If the user left the choice open, choose two eligible providers or explain why fewer than two qualify. Leave workspace defaults unchanged.
 
-Check that `compare` supports `sandbox`. Send only authorized commands to hosted Compass. For example, if E2B and Daytona are the selected, eligible pair, preview the same command on both.
+Check that `compare` supports `sandbox`. Send only authorized commands to hosted Compass. For example, if E2B and Daytona are the selected, eligible pair, check whether a Python run is available before previewing the comparison.
 
 ```text
-compare({"job":"sandbox","providers":["e2b","daytona"],"runtime":"python","require":["sandbox.run","sandbox.python"],"command":"python3 -c \"print('hello world')\""})
+route({"job":"sandbox","require":["sandbox.run","sandbox.python"],"runtime":"python","session":false})
 ```
 
-Show the command, providers, limits and available cost information. Say when the price is unknown. For a requested live comparison, repeat the same arguments with the single-use `confirm` within five minutes. Each provider gets one run without fallback. Compare total time only if both succeeded. Separate startup and command time. Include runtime versions, exit codes, failures, request IDs and available costs. A single sample cannot establish typical performance or verify printed output. Never infer a winner from the general speed ranking.
+For the comparison preview, pass the user’s approved command, both provider IDs, runtime and the same requirements to `compare`. Show the command, providers, limits and available cost information. Say when the price is unknown. For a requested live comparison, repeat the same arguments with the single-use `confirm` within five minutes. Each provider gets one run without fallback. Compare total time only if both succeeded. Separate startup and command time. Include runtime versions, exit codes, failures, request IDs and available costs. A single sample cannot establish typical performance or verify printed output. Never infer a winner from the general speed ranking.
 
 ## Run and clean up
 
