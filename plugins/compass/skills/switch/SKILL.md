@@ -17,8 +17,8 @@ Choose one trusted Compass connection. If several could apply, ask which to use 
 | Evidence before deciding | Preview `compare` on one task |
 | Lower cost, better accuracy or more speed for one workflow | Preview `change` with `priority` and the workflow as `part` |
 | Compass to choose again | Preview `change` with `first` set to null for that `part` |
-| A named provider first from now on | Ask the user to choose it on that workflow’s dashboard page. `change` refuses it |
-| A tool or workflow removed | Ask the user to remove it in the dashboard. `change` refuses it |
+| A named provider first from now on | Ask a workspace administrator to choose it for that workflow under **App parts** on the tool’s dashboard page. `change` refuses it |
+| A tool or workflow removed | Ask a workspace administrator to remove it in the dashboard. `change` refuses it |
 
 A `priority` change without `part` applies to the whole workspace. Never widen the scope to get a different provider.
 
@@ -56,6 +56,6 @@ The new route applies from the next request without a code change. Calls that na
 
 ## Verify and roll back
 
-Preview both workflows again with the same requirements. Report the setting and first provider before and after, and confirm that the other workflow did not move. The dashboard’s Switches page keeps a record of the change. A preview proves the saved order, not the next live result. Use `activity` or the dashboard’s Requests page after the app’s next normal request. Don’t send a paid request just to test the switch unless the user asks.
+Preview both workflows again with the same requirements. Report the setting and first provider before and after, and confirm that the other workflow did not move. The dashboard’s **Switch log** keeps a record of the change. A preview proves the saved order, not the next live result. Use `activity` or **Requests** on the tool’s dashboard page after the app’s next normal request. Don’t send a paid request just to test the switch unless the user asks.
 
-To roll back, preview the reverse change with the recorded priority. Use null if the workflow followed the workspace’s priority before. Get approval and save it with its own `confirm`. A rollback affects future requests only. If the user had chosen the first provider in the dashboard, only they can restore that choice there.
+To roll back, preview the reverse change with the recorded priority. Use null if the workflow followed the workspace’s priority before. Get approval and save it with its own `confirm`. A rollback affects future requests only. If the first provider had been chosen in the dashboard, only a workspace administrator can restore that choice there.

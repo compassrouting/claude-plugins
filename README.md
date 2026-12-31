@@ -4,6 +4,8 @@
 
 Search the web, extract links and test code in one Claude chat. Compass finds tools that meet each workflow’s requirements, so you can switch providers for one step without changing the rest.
 
+A preview starts no coding task. When you delegate to Compass’s hosted coding agent, Anthropic runs the Claude AI model that writes the answer and proposes file changes.
+
 ## Add Compass in Claude
 
 Browser sign-in requires a Compass team workspace. For a personal workspace, follow [personal setup in Connect](https://app.compassrouting.com/connect) with a supported client if your workspace permits key access. Keep one Compass connection.

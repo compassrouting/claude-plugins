@@ -1,7 +1,7 @@
 {
   "name": "compass",
-  "version": "1.0.0",
-  "description": "Search the web, extract page data and run code in sandboxes. Compare providers and switch one workflow at a time.",
+  "version": "1.0.1",
+  "description": "Search the web, scrape pages and run code. For hosted coding tasks, Anthropic’s Claude writes answers and proposes file edits.",
   "author": {
     "name": "Compass",
     "url": "https://www.compassrouting.com"

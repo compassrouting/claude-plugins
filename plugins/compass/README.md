@@ -1,6 +1,8 @@
 # Compass for Claude
 
-Find sources, extract page data and run code in sandboxes. Compass checks which providers support every feature you need, so you can change one workflow without rewriting your app. Preview a coding task such as writing tests, then delegate it where enabled.
+Find sources, extract page data and run code in sandboxes. Compass checks which providers support every feature you need, so you can change one workflow without rewriting your app. Where enabled, you can delegate coding tasks such as writing tests.
+
+A preview starts no coding task. When you delegate to Compass’s hosted coding agent, Anthropic runs the Claude AI model that writes the answer and proposes file changes.
 
 ## Connect your account
 
@@ -67,7 +69,9 @@ For a requested run without execution access, stop and open [Agent harnesses](ht
 - **Your project.** With permission, Claude inspects relevant files locally. A review sends no source code to Compass. Where supported, saving a redacted summary replaces this agent’s previous dashboard review after your approval. For integration or migration, review and approve the proposed edits before Claude changes local files.
 - **Shared settings.** When you describe a web workflow or add one to shared routing, Compass may send the job type and purpose to an Anthropic model for classification, even during a dry run. Use a generic description without private details. Approve the exact change before Claude saves a workflow or changes shared routing. A connection alone gives no such approval.
 - **Sandboxes.** Requested runs can execute commands, write files and start or stop processes. Live calls and open sandboxes can incur charges.
-- **Delegation.** Authorized tasks and files go to your workspace’s execution service, which may use a model provider and retain files and results. Compass stores task and session identifiers, routing details and request hashes for follow-ups and retries.
+- **Hosted coding tasks.** Anthropic receives your instructions, supplied files and relevant session history when you run or continue a task with Compass’s hosted coding agent. Review the generated changes before using them.
+- **Other coding agents.** If your workspace uses its own execution service, it chooses the model provider. For example, OpenAI runs GPT on a direct OpenAI connection. Check which service will receive your files before you delegate.
+- **Task records.** Your execution service and its model provider may retain files and results. Compass stores task and session identifiers, routing details and request hashes for follow-ups and retries.
 
 To disconnect, revoke access under **Connections** in Compass.
 

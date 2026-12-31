@@ -10,7 +10,7 @@
     {
       "name": "compass",
       "source": "./plugins/compass",
-      "description": "Search the web, extract page data and run code in sandboxes. Compare providers and switch one workflow at a time.",
+      "description": "Search the web, scrape pages and run code. For hosted coding tasks, Anthropic’s Claude writes answers and proposes file edits.",
       "keywords": [
         "web-search",
         "web-scraping",

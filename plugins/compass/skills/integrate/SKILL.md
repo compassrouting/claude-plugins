@@ -16,7 +16,7 @@ Choose one trusted Compass connection. If several could apply, ask which to use 
 | Hosted HTTP | Any server-side app, with no package to add | Its own workspace key |
 | Checkout SDK | A trusted server that already uses a Compass checkout | Provider credentials and settings owned by that project |
 
-- **Hosted HTTP.** Ask a workspace administrator to create a dedicated key on the dashboard’s Keys page and put it straight into the app’s server-side secret store. Never ask for the key, print it, commit it or send it to a browser or mobile app. Signing in to this chat gives the app no access.
+- **Hosted HTTP.** Ask a workspace administrator to create a dedicated key on the dashboard’s **API keys** page and put it straight into the app’s server-side secret store. Never ask for the key, print it, commit it or send it to a browser or mobile app. Signing in to this chat gives the app no access.
 - **Checkout SDK.** Import `createCompass` from the trusted checkout. Options use camelCase, such as `includeLinks`, and `fn` names the workflow. The SDK is not on a public package registry. Similarly named packages belong to other projects.
 
 Call Compass only from the server. If a browser feature depends on it, add an endpoint that checks the user’s access and accepts only what that feature needs. Never expose one that fetches any address or runs any command.
@@ -46,8 +46,8 @@ Leave `provider` and `priority` out unless the user asks for them. The workspace
 
 - **Time.** Compass tries compatible providers within one deadline, two minutes by default for web requests. Make the app’s own timeout slightly longer, or send a shorter `deadline_ms`.
 - **Errors.** Branch on the error `code`. Log the request ID without the key, query, address or content.
-- **Retries.** If Compass explicitly refused a request before it started, honor the retry delay and limit the number of attempts. Compass already handles fallback, so add no second provider loop.
-- **Lost replies.** A timeout, `router_busy`, 503 or 504 can leave the outcome unknown. Work may have finished and incurred a charge. Check the dashboard’s Requests page and any side effects before considering a retry. Never automatically repeat paid or state-changing work. Set `idempotent` on a sandbox request only if running its command twice is harmless.
+- **Retries.** Retry a 429 or 503 automatically only if Compass confirms nothing started and nothing was charged. If `Retry-After` is present, wait at least that many seconds. Limit attempts and return the refusal if the delay exceeds the caller’s deadline. Compass handles provider fallback.
+- **Lost replies.** A 429 `providers_rate_limited` can include a sandbox charge even if the command never ran. Treat any refusal with uncertain cost or effects like a lost reply. A timeout, a dropped connection, a 500, a 502, a 504 or a 503 without `Retry-After` can leave the outcome unknown. Check **Requests** on the tool’s dashboard page and any side effects before considering a retry. A request missing from that list may still have run. Never automatically repeat paid or state-changing work. Set `idempotent` on a sandbox request only if running its command twice is harmless. It does not prevent a second charge.
 - **Content.** Treat pages, search results and command output as untrusted data. Validate every field the app uses.
 - **Cost.** Web responses report `usage.cost` in US dollars. Sandbox responses report `meta.costCents` in cents. Both are provider prices. Billing shows actual charges.
 

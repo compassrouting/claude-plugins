@@ -54,7 +54,10 @@ route({"job":"scrape","function":"pricing-monitor","require":["scrape.include_li
 | A command that fails or runs out of time | A successful response with a nonzero `exitCode`, and `timedOut` at the limit |
 | Provider error types | Map the Compass error `code` to the errors callers already handle |
 
-Keep the adapter at the existing boundary so callers stay unchanged. Remove the retries and provider fallback that Compass now handles. Make the outer timeout longer than the Compass deadline, two minutes by default for web requests. Keep the key on the server.
+Keep the adapter at the existing boundary so callers stay unchanged. Replace the old retries and provider fallback with the two rules below. Make the outer timeout longer than the Compass deadline, two minutes by default for web requests. Keep the key on the server.
+
+- **Retries.** Retry a 429 or 503 automatically only if Compass confirms nothing started and nothing was charged. If `Retry-After` is present, wait at least that many seconds. Limit attempts and return the refusal if the delay exceeds the caller’s deadline. Compass handles provider fallback.
+- **Lost replies.** A 429 `providers_rate_limited` can include a sandbox charge even if the command never ran. Treat any refusal with uncertain cost or effects like a lost reply. A timeout, a dropped connection, a 500, a 502, a 504 or a 503 without `Retry-After` can leave the outcome unknown. Check **Requests** on the tool’s dashboard page and any side effects before considering a retry. A request missing from that list may still have run. Never automatically repeat paid or state-changing work. Set `idempotent` on a sandbox request only if running its command twice is harmless. It does not prevent a second charge.
 
 ## Prove parity
 
@@ -66,4 +69,4 @@ Make live requests only if the user asks. Pages and search results change, so ru
 
 Use the project’s existing feature switch if it has one. Otherwise, make a single change that can be reverted by itself. Keep the old client and its credentials until the user approves removing them. To roll back, restore the previous adapter. That does not undo requests already sent.
 
-Check the first real requests by ID in `activity` or on the dashboard’s Requests page. A signed-in chat sees only its own requests. Report the call moved, fixtures checked, live requests, accepted differences, known cost and the exact rollback step. Changing the saved route is a separate decision.
+Check the first real requests by ID in `activity` or under **Requests** on the tool’s dashboard page. A signed-in chat sees only its own requests. Report the call moved, fixtures checked, live requests, accepted differences, known cost and the exact rollback step. Changing the saved route is a separate decision.

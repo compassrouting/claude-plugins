@@ -61,11 +61,13 @@ route({"job":"scrape","function":"pricing-monitor","require":["scrape.include_li
 | 404 | The ID is wrong or belongs to another workspace | Check the ID and connection |
 | 409 | The sandbox is busy, a confirmation is stale or a key was reused | Follow the error code. Wait, preview again or restore the original request |
 | 410 | The sandbox or question has ended | Report it. Open or start another only if asked |
-| 429 | A request, sandbox or provider limit was reached | Wait as long as the answer asks. For a sandbox limit, close ones you opened and no longer need |
+| 429 | A request, sandbox or provider limit was reached | Check attempts and charges first. For a sandbox limit, close ones you opened and no longer need |
 | 502 | A provider or upstream service failed | Check the error code and any attempts before considering a retry |
-| 503 or 504 | The service may have refused the request or lost a reply after work began | If Compass explicitly says nothing started, honor the wait. Otherwise follow the lost-reply checks below |
+| 503 or 504 | The service may have refused the request or lost a reply after work began | Check whether anything ran or incurred a charge before retrying |
 
 ## Decide whether to retry
+
+Retry a 429 or 503 automatically only if Compass confirms nothing started and nothing was charged. Honor `Retry-After` and limit attempts. A 429 `providers_rate_limited` can include a sandbox charge even if the command never ran. If the outcome is unclear, follow the lost-reply checks below.
 
 A timeout or `router_busy` can leave the outcome unknown. Check what happened before retrying. Never automatically repeat paid or state-changing work.
 
