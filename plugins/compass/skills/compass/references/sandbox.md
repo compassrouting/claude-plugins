@@ -4,18 +4,20 @@ Use `sandbox` for one command in a fresh machine. Use `sandbox_open` to prepare 
 
 ## Check the machine before launch
 
-Choose one trusted connection before reading workspace data. Check its live tool schemas and verify the workspace with `status`. A plugin using the hosted endpoint through a local bridge still uses hosted limits. The checkout server uses project keys. If the local executor is enabled, commands may run on the user's machine **with no isolation**. Never use that fallback for untrusted code. Stop if required isolation is uncertain.
+Choose one trusted connection before reading workspace data. Check its live tool schemas and verify the workspace with `status`. A plugin using the hosted endpoint through a local bridge still uses hosted limits. If the local executor is enabled, commands may run on the user's machine **with no isolation**. Never use that fallback for untrusted code. Stop if required isolation is uncertain.
 
 Use `node22` or `python3.12` for an exact version. Use `node` or `python` only if provider defaults are acceptable. Choose `small`, `medium` (default) or `large`. Check the size for that runtime, connected providers and duration together. If none qualify, report the conflict and keep the requirements intact.
 
-Check all capability IDs together. Carry the same `require` list into the preview and launch. For example, a Node 22 preview server needs a kept session and a port.
+Check all capability IDs together. Carry the launch requirements into the preview and launch. For example, a Node 22 preview server needs a kept session and a port.
+
+For a kept session with files, check file support together with all other needs and confirm `sandbox_write` is available. Set `with_files` on route, then omit only the input files ID (`sandbox.files`) from `require` on sandbox_open. Keep isolation and every other constraint. Use `sandbox_write` with the new session ID before running a command. Stop if the write fails.
 
 ```text
 capabilities({"job":"sandbox","require":["sandbox.session","sandbox.node22","sandbox.ports"]})
 route({"job":"sandbox","require":["sandbox.session","sandbox.node22","sandbox.ports"],"runtime":"node22","size":"medium","session":true,"with_ports":true})
 ```
 
-Both previews take `with_files` and `with_env` flags without contents. For a single command use `session:false` and omit ports, `lifetimeMs` and `needMs`. For a kept session include any required `needMs`. Checkout previews can also match the opening `lifetimeMs`. To check a hosted session's eligibility and budget use the backend's `POST /v1/sandboxes/quote` with the actual opening options. A preview reserves nothing.
+Both previews take `with_files` and `with_env` flags without contents. For a single command use `session:false` and omit ports, `lifetimeMs` and `needMs`. For a kept session include any required `needMs`. To check a hosted session's eligibility and budget use the backend's `POST /v1/sandboxes/quote` with the actual opening options. A preview reserves nothing.
 
 ## Require network isolation
 
@@ -31,9 +33,9 @@ Stop after the route for a preview. Keep `network:"isolated"` on every attempt. 
 
 ## Run once
 
-Check `capabilities({"require":["sandbox.run","sandbox.node22","sandbox.files"]})`. Preview the command with `route({"job":"sandbox","require":["sandbox.run","sandbox.node22","sandbox.files"],"runtime":"node22","size":"small","session":false,"with_files":true})`. On checkout MCP also pass `timeoutMs:30000` to match this run.
+Check `capabilities({"require":["sandbox.run","sandbox.node22","sandbox.files"]})`. Preview the command with `route({"job":"sandbox","require":["sandbox.run","sandbox.node22","sandbox.files"],"runtime":"node22","size":"small","session":false,"with_files":true})`.
 
-For a requested run, send the approved command and files to `sandbox` with the same runtime, size, timeout and required IDs. Check the exit code and stdout against the expected result. Check stderr and timeouts. A successful launch can still have a failing command. Hosted foreground commands default to 30 seconds and allow 40. Checkout defaults to 60 seconds and allows 600.
+For a requested run, send the approved command and files to `sandbox` with the same runtime, size, timeout and required IDs. Check the exit code and stdout against the expected result. Check stderr and timeouts. A successful launch can still have a failing command. Hosted foreground commands default to 30 seconds and allow 40.
 
 Compass can switch compatible providers before startup completes. If the user chooses one, pass its `provider` ID on both `route` and `sandbox` or `sandbox_open` where supported. A pin disables fallback for that run or session and leaves saved routes intact. If unavailable, explain why and stop. Use a stable `function` for workflow activity. Never set `idempotent` unless duplicate execution is safe and approved. After a lost reply, check `activity` with the original request ID where available.
 

@@ -9,6 +9,8 @@ Choose one trusted Compass connection. If several could apply, ask which to use 
 
 ## Preview the machine
 
+For a kept session with files, check file support together with all other needs and confirm `sandbox_write` is available. Set `with_files` on route, then omit only the input files ID (`sandbox.files`) from `require` on sandbox_open. Keep isolation and every other constraint. Use `sandbox_write` with the new session ID before running a command. Stop if the write fails.
+
 Find capabilities with `capabilities({"job":"sandbox"})`. Use `sandbox.run` for one command or `sandbox.session` for a kept machine. Specify the runtime and size. Preserve any named workflow. Let Compass route by default. If the user chooses a provider, pass its `provider` ID on `route` and `sandbox` or `sandbox_open` where supported. This disables fallback for that run or session. If no route satisfies every requirement or isolation is uncertain, stop. A local executor can run directly on the user's machine.
 
 For example, preview a Node 22 session with a port for a server. Send only machine requirements to `route`.

@@ -1,6 +1,6 @@
 {
   "name": "compass-routing",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Search the web, scrape pages and run code. For hosted coding tasks, Anthropic’s Claude writes answers and proposes file edits.",
   "author": {
     "name": "Compass Routing",

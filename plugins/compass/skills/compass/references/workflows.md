@@ -10,7 +10,7 @@ For example, a price tracker can use `discover-pages` to search for product URLs
 
 ## Build a new app
 
-Start from what each caller reads. Choose stable names of 1–48 lowercase letters, digits or hyphens starting with a letter or digit. Local `stack` recommends tools by `needs` and saves project needs, priority and any summary. Get approval first. Free text may call a model.
+Start from what each caller reads. Choose stable names of 1–48 lowercase letters, digits or hyphens starting with a letter or digit. Where listed on a local connection, `stack` recommends tools by `needs` and saves project needs, priority and any summary. Get approval first. Free text may call a model.
 
 In every example below, replace `USER_PRICING_PAGE` with the public pricing page URL the caller supplied and authorized. Never send the placeholder. If the URL is missing, ask for it or preview `route` without `target` where supported. Comparisons and page reads need the actual URL.
 
@@ -26,13 +26,11 @@ The agent can use Compass through browser sign-in. An independent app server cal
 {"function":"historical-pricing","url":"USER_PRICING_PAGE","snapshot_as_of":"2025-01-01"}
 ```
 
-With the local checkout SDK, use `createCompass` and `compass.scrape(url, { fn: "pricing-monitor", includeLinks: true })`. Local settings and provider credentials are separate from the hosted workspace.
-
 ## Migrate an existing call
 
 With permission, trace just the call site and its consumers locally. Otherwise work from a sanitized example. Keep source code, paths and customer data out of hosted checks. Draft a sanitized fixture with the inputs, fields the caller reads, expected output, errors, timeouts and retries. Show the diff and get approval before saving fixtures or editing app files. Start with the existing provider where compatible. Leave unsupported calls intact.
 
-- Local MCP can preview `setup` with `{"path":"src/prices.ts","symbol":"readPrice"}`. After approval repeat with the returned `confirm` to save local settings. Show the app diff separately.
+- Only if the local connection lists it, preview `setup` with `{"path":"src/prices.ts","symbol":"readPrice"}`. After approval repeat with the returned `confirm` to save local settings. Show the app diff separately.
 - Compass may send the web workflow’s job type and `what_for` text to an Anthropic model for classification even in a dry run. Use only authorized generic text. If sharing is unclear, skip this step and use `capabilities` and `route` without a purpose.
 - If sharing is authorized and hosted MCP lists `describe`, preview `describe` with `{"version":1,"dry_run":true,"functions":[{"name":"pricing-monitor","job":"scrape","what_for":"Read current prices and checkout links."}]}`. Send a summary free of code and secrets. Review the mapping and returned HTTP call. Only after approval repeat without `dry_run`. Omitted workflows stay intact.
 
@@ -44,7 +42,7 @@ Run the same fixtures before and after applying the approved diff. Test parsed v
 
 ## Reduce cost for pricing-monitor alone
 
-1. **Set the baseline.** Record the current routes, priorities, inheritance and pins for both price workflows. An explicit `provider` disables fallback. Check dashboard **Capabilities** and **App parts** for workflow evidence. Use local `benchmark` for comparable pass rate, latency and cost per success.
+1. **Set the baseline.** Record the current routes, priorities, inheritance and pins for both price workflows. An explicit `provider` disables fallback. Check dashboard **Capabilities** and **App parts** for workflow evidence. Where listed, use `benchmark` for comparable pass rate, latency and cost per success.
 2. **Preview a trial.** Replace `USER_PRICING_PAGE` with the same authorized URL. If the user requests Spider alone and it qualifies, preview `compare({"job":"scrape","function":"pricing-monitor","target":"USER_PRICING_PAGE","require":["scrape.include_links"],"providers":["spider"]})`. To test a switch, preview `route` for each provider on the same approved input. Stop if either is unavailable. Compare the current provider and one eligible alternative. Respect explicit choices. Show providers, target and estimated cost or mark it unknown. Only for a requested live trial, repeat the exact arguments with the returned `confirm`. Each provider gets one request without fallback. Honor retry delays without changing keys.
 3. **Check the result.** Mark correctness unverified until the parser checks prices and links on full results. Reuse approved fixtures. Ask before any extra paid call and preserve the provider, workflow, target and required outputs. Report sample size, failures and latency. Divide total cost, including failed attempts, by correct results. If none passed, report that. Recommend keeping the route unless savings and correctness are clear. Stop after a comparison unless asked to switch.
 4. **Change one priority.** If `change` is absent, show the proposal and stop. For a saved hosted workflow, preview `change` with `{"version":1,"dry_run":true,"changes":[{"change":"priority","part":"pricing-monitor","to":"cost"}]}`. A priority can leave the winner unchanged. Show the impact and rollback. After approval repeat without `dry_run` and with the returned `confirm`. A workspace administrator can choose a first provider in dashboard **App parts**.

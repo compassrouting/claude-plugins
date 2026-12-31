@@ -1,6 +1,6 @@
 ---
 name: integrate
-description: Connect a new app or server to Compass so a named workflow keeps working after the chat ends. Use to choose hosted HTTP or the checkout SDK, map outputs to request fields and handle errors, retries and cost.
+description: Connect a new app or server to Compass so a named workflow keeps working after the chat ends. Use to connect through hosted HTTP, map outputs to request fields and handle errors, retries and cost.
 ---
 
 # Add Compass to an app
@@ -9,17 +9,13 @@ Use this when the app itself will make the call. For a one-off answer, use the t
 
 Choose one trusted Compass connection. If several could apply, ask which to use before reading workspace data. Call `status({"summary":true})` and stop if the workspace or project is unclear or unexpected. Follow that connection’s live tool list and schemas. Keep credentials and private data out of chat and tool inputs.
 
-## Choose the interface
+## Connect the app over hosted HTTP
 
-| Interface | Choose it for | The app needs |
-| --- | --- | --- |
-| Hosted HTTP | Any server-side app, with no package to add | Its own workspace key |
-| Checkout SDK | A trusted server that already uses a Compass checkout | Provider credentials and settings owned by that project |
-
-- **Hosted HTTP.** Ask a workspace administrator to create a dedicated key on the dashboard’s **API keys** page and put it straight into the app’s server-side secret store. Never ask for the key, print it, commit it or send it to a browser or mobile app. Signing in to this chat gives the app no access.
-- **Checkout SDK.** Import `createCompass` from the trusted checkout. Options use camelCase, such as `includeLinks`, and `fn` names the workflow. The SDK is not on a public package registry. Similarly named packages belong to other projects.
+The app needs its own workspace key. No package is required. Ask a workspace administrator to create a dedicated key on the dashboard’s **API keys** page and put it straight into the app’s server-side secret store. Never ask for the key, print it, commit it or send it to a browser or mobile app. Signing in to this chat gives the app no access.
 
 Call Compass only from the server. If a browser feature depends on it, add an endpoint that checks the user’s access and accepts only what that feature needs. Never expose one that fetches any address or runs any command.
+
+Use the API base shown in Compass Docs. Send JSON from the app server over HTTPS. Set the Authorization header to the word Bearer, a space and the workspace key. Never forward the key to a target site or include it in logs.
 
 ## Define the contract
 
